@@ -1,0 +1,25 @@
+# Pages CMS configuration (https://pagescms.org). Sign in with GitHub, pick this repository, and edit.
+media:
+  input: blog-images
+  output: /blog-images
+content:
+  - name: blog
+    label: Blog posts
+    type: collection
+    path: content/blog
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, category, draft]
+      primary: title
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Title, type: string, required: true, description: "Use the main keyword near the start. Under 60 characters is best." }
+      - { name: description, label: Search description, type: text, required: true, description: "One or two sentences, 120 to 155 characters. This appears in Google results." }
+      - { name: date, label: Publish date, type: date, required: true }
+      - { name: category, label: Category, type: string, default: "Editing advice" }
+      - { name: image, label: Cover image, type: image, description: "Wide image, 1200 x 630 works best." }
+      - { name: draft, label: Draft (hide from the website), type: boolean, default: false }
+      - { name: body, label: Article, type: rich-text }
